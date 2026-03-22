@@ -1,12 +1,34 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import CircleCard from '../../components/CircleCard';
-import PillButton from '../../components/PillButton';
+
+function IconButton({
+  icon,
+  color,
+}: {
+  icon: React.ComponentProps<typeof Ionicons>['name'];
+  color: string;
+}) {
+  return (
+    <Pressable style={[styles.actionButton, { backgroundColor: color }]}>
+      <Ionicons name={icon} size={16} color="#fff" />
+    </Pressable>
+  );
+}
+
+function StopButton() {
+  return (
+    <Pressable style={styles.actionButton}>
+      <View style={styles.stopSquare} />
+    </Pressable>
+  );
+}
 
 export default function TimerScreen() {
   return (
     <View style={styles.container}>
       <CircleCard value="42:15:32" accentColor="#39cfd2" />
-      <Text style={styles.subText}>46:00:00</Text>
+      <Text style={styles.subText}>45:00:00</Text>
 
       <View style={styles.plusWrap}>
         <View style={styles.plusButton}>
@@ -14,10 +36,10 @@ export default function TimerScreen() {
         </View>
       </View>
 
-      <View style={styles.actions}>
-        <PillButton title="Reset" color="#39cfd2" />
-        <PillButton title="Start" color="#39cfd2" />
-        <PillButton title="Pause" color="#39cfd2" />
+      <View style={styles.actions} >
+        <StopButton />
+        <IconButton icon="play" color="#39cfd2" />
+        <IconButton icon="pause" color="#39cfd2" />
       </View>
     </View>
   );
@@ -28,11 +50,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   subText: {
+    textAlign: 'center',
+    color: '#cfcfcf',
+    fontSize: 22,
     marginTop: -8,
     marginBottom: 12,
-    textAlign: 'center',
-    fontSize: 22,
-    color: '#cfcfcf',
   },
   plusWrap: {
     alignItems: 'center',
@@ -48,11 +70,29 @@ const styles = StyleSheet.create({
   },
   plusText: {
     fontSize: 28,
-    fontWeight: '700',
     color: '#fff',
+    fontWeight: '700',
   },
   actions: {
+    marginTop: 'auto',
     flexDirection: 'row',
     justifyContent: 'space-around',
+    paddingBottom: 12,
+  },
+  actionButton: {
+    width: 56,
+    height: 32,
+    borderRadius: 999,
+    backgroundColor: '#39cfd2',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  stopSquare: {
+    width: 12,
+    height: 12,
+    backgroundColor: '#39cfd2',
+    borderWidth: 2,
+    borderColor: '#fff',
+    borderRadius: 2,
   },
 });

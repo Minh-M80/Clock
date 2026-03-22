@@ -34,7 +34,8 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   footer: {
-    marginTop: 18,
+    marginTop: "auto",
     alignItems: 'center',
+    paddingBottom: 12,
   },
 });
